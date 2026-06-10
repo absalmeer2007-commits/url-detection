@@ -1,0 +1,671 @@
+# Product Requirements Document (PRD)
+
+# CLI-Based Phishing Detection System
+
+## 1. Product Overview
+
+### Product Name
+
+PhishDetect CLI
+
+### Product Type
+
+Command-Line Security Tool
+
+### Purpose
+
+PhishDetect CLI is a command-line application that accepts a URL as input and analyzes it for phishing-related indicators. The system evaluates multiple URL characteristics, performs reputation checks, and generates a phishing risk score along with a detailed analysis report.
+
+The tool is intended for cybersecurity analysts, developers, SOC teams, students, and system administrators who require a lightweight phishing detection utility that can be executed from terminals, scripts, or automated pipelines.
+
+---
+
+# 2. Problem Statement
+
+Phishing websites often mimic legitimate services to steal credentials, financial information, or personal data. Many users need a quick method to evaluate suspicious URLs without opening them in a browser.
+
+Current solutions often require:
+
+* Browser extensions
+* Commercial security platforms
+* Cloud dashboards
+* Manual investigation
+
+A lightweight CLI tool can provide fast and automated phishing analysis.
+
+---
+
+# 3. Objectives
+
+## Primary Objectives
+
+* Accept a URL from the command line.
+* Detect common phishing indicators.
+* Generate a risk score.
+* Explain detected threats.
+* Support machine-readable output formats.
+
+## Secondary Objectives
+
+* Integrate with threat intelligence feeds.
+* Enable batch URL analysis.
+* Support automation and CI/CD pipelines.
+
+---
+
+# 4. Scope
+
+## In Scope
+
+* URL validation
+* Domain analysis
+* IP-based URL detection
+* Redirect analysis
+* URL length inspection
+* Blacklist verification
+* Risk scoring
+* Terminal reports
+* JSON export
+
+## Out of Scope (Version 1)
+
+* Webpage content analysis
+* JavaScript inspection
+* Email phishing detection
+* Malware scanning
+* Machine learning classification
+* Browser extension support
+
+---
+
+# 5. Target Users
+
+### Security Analysts
+
+Need rapid phishing assessment.
+
+### SOC Teams
+
+Require automated URL triage.
+
+### Developers
+
+Need phishing checks within automation workflows.
+
+### Students
+
+Want to learn URL-based phishing detection techniques.
+
+### System Administrators
+
+Need lightweight security tools.
+
+---
+
+# 6. User Stories
+
+### URL Analysis
+
+As a user,
+I want to submit a URL,
+so that I can determine whether it may be a phishing website.
+
+### Threat Detection
+
+As a security analyst,
+I want to see which phishing indicators were detected,
+so that I can understand the reasoning behind the score.
+
+### JSON Output
+
+As a developer,
+I want analysis results in JSON format,
+so that I can integrate them into scripts and dashboards.
+
+### Batch Processing
+
+As a SOC engineer,
+I want to analyze multiple URLs at once,
+so that I can process threat feeds efficiently.
+
+---
+
+# 7. Functional Requirements
+
+## FR-1: URL Input
+
+### Description
+
+System shall accept a URL as a command-line argument.
+
+### Example
+
+phishdetect https://example.com
+
+### Validation Rules
+
+* URL cannot be empty.
+* URL must contain a valid hostname.
+* Missing protocol should be automatically normalized.
+
+Example:
+
+Input:
+google.com
+
+Normalized:
+https://google.com
+
+---
+
+## FR-2: Domain Analysis
+
+### Description
+
+Analyze the URL domain for suspicious characteristics.
+
+### Checks
+
+#### Suspicious Top-Level Domains
+
+Examples:
+
+* .tk
+* .ga
+* .ml
+* .cf
+* .gq
+
+#### Domain Structure
+
+Detect:
+
+* Excessive hyphens
+* Randomized domain names
+* Brand impersonation
+
+Examples:
+
+* paypa1.com
+* g00gle-login.com
+* amaz0n-secure.com
+
+### Output
+
+Domain Risk:
+Medium
+
+Reason:
+Possible brand impersonation detected
+
+---
+
+## FR-3: IP-Based URL Detection
+
+### Description
+
+Identify URLs using raw IP addresses instead of domains.
+
+### Example
+
+http://192.168.1.50/login
+
+http://104.25.18.12/verify
+
+### Risk
+
+IP-based URLs are commonly used in phishing campaigns.
+
+### Detection
+
+* IPv4
+* IPv6
+
+### Risk Score Contribution
+
++25 points
+
+---
+
+## FR-4: URL Length Analysis
+
+### Description
+
+Analyze total URL length.
+
+### Rules
+
+Length < 75:
+Low Risk
+
+Length 75–150:
+Medium Risk
+
+Length > 150:
+High Risk
+
+### Reason
+
+Phishing URLs frequently contain long paths to hide malicious destinations.
+
+---
+
+## FR-5: Redirect Analysis
+
+### Description
+
+Detect and evaluate redirect chains.
+
+### Process
+
+* Send HEAD request
+* Follow redirects
+* Count redirect hops
+
+### Indicators
+
+0–2 redirects:
+Low Risk
+
+3–5 redirects:
+Medium Risk
+
+More than 5 redirects:
+High Risk
+
+### Example Output
+
+Redirect Chain
+
+example.com
+→ auth-check.com
+→ secure-login.net
+→ final-site.com
+
+---
+
+## FR-6: URL Obfuscation Detection
+
+### Description
+
+Identify URL encoding techniques used to hide destinations.
+
+### Checks
+
+* Percent encoding
+* Double encoding
+* Hexadecimal encoding
+* Encoded characters
+
+Examples
+
+%2F
+%3A
+%40
+
+### Risk Score
+
++10 points
+
+---
+
+## FR-7: Suspicious Character Detection
+
+### Description
+
+Detect phishing-related URL patterns.
+
+### Indicators
+
+* @ symbol
+* Multiple hyphens
+* Excessive dots
+* Encoded delimiters
+
+Example
+
+[paypal@evil-site.com](mailto:paypal@evil-site.com)
+
+Actual destination:
+
+evil-site.com
+
+### Risk Score
+
++10 points
+
+---
+
+## FR-8: Subdomain Abuse Detection
+
+### Description
+
+Detect misleading subdomains.
+
+### Example
+
+paypal.verify.login.security.evil.com
+
+Actual registered domain:
+
+evil.com
+
+### Detection Criteria
+
+* More than 3 subdomains
+* Brand keywords in subdomains
+
+### Risk Score
+
++15 points
+
+---
+
+## FR-9: Blacklist Verification
+
+### Description
+
+Check URL against threat intelligence sources.
+
+### Sources
+
+* Google Safe Browsing
+* PhishTank
+* OpenPhish
+* URLHaus
+
+### Output
+
+Blacklist Results
+
+Google Safe Browsing: Clean
+PhishTank: Malicious
+OpenPhish: Clean
+URLHaus: Clean
+
+### Risk Score
+
++50 points if listed
+
+---
+
+## FR-10: SSL/TLS Validation
+
+### Description
+
+Inspect HTTPS certificate.
+
+### Checks
+
+* Certificate validity
+* Expiration
+* Self-signed certificate
+* Hostname mismatch
+
+### Risk Score
+
++15 points
+
+---
+
+## FR-11: Risk Scoring Engine
+
+### Description
+
+Aggregate all findings into a final score.
+
+### Scoring Range
+
+0–100
+
+### Classification
+
+0–20
+Safe
+
+21–40
+Low Risk
+
+41–60
+Medium Risk
+
+61–80
+High Risk
+
+81–100
+Critical
+
+---
+
+## FR-12: Report Generation
+
+### Human-Readable Output
+
+=================================
+PHISHING ANALYSIS REPORT
+========================
+
+URL:
+https://paypal-login.tk
+
+Indicators Found:
+✓ Suspicious TLD
+✓ Blacklisted
+✓ Long URL
+
+Risk Score:
+84/100
+
+Classification:
+CRITICAL
+
+---
+
+## FR-13: JSON Output
+
+### Command
+
+phishdetect https://example.com --json
+
+### Example
+
+{
+"url": "https://example.com",
+"risk_score": 84,
+"classification": "Critical",
+"checks": {
+"ip_based": false,
+"blacklisted": true,
+"redirects": 4,
+"url_length": 178
+}
+}
+
+---
+
+## FR-14: Batch Scanning
+
+### Command
+
+phishdetect scan urls.txt
+
+### Behavior
+
+Analyze multiple URLs sequentially.
+
+Generate:
+
+* Summary report
+* Individual results
+* JSON export
+
+---
+
+# 8. Non-Functional Requirements
+
+## Performance
+
+* Scan time ≤ 3 seconds per URL
+* Startup time ≤ 1 second
+
+## Reliability
+
+* 99% successful scans
+* Graceful handling of network failures
+
+## Security
+
+* No URL storage
+* HTTPS communication only
+* Secure API key handling
+
+## Scalability
+
+* Support 10,000 URLs in batch mode
+
+## Portability
+
+Support:
+
+* Linux
+* Windows
+* macOS
+
+---
+
+# 9. CLI Commands
+
+Basic Scan
+
+phishdetect https://example.com
+
+Verbose Scan
+
+phishdetect https://example.com --verbose
+
+JSON Output
+
+phishdetect https://example.com --json
+
+Batch Scan
+
+phishdetect scan urls.txt
+
+Offline Mode
+
+phishdetect https://example.com --offline
+
+Skip Redirect Checks
+
+phishdetect https://example.com --skip-redirects
+
+---
+
+# 10. System Architecture
+
++-------------------+
+| CLI Interface     |
++---------+---------+
+|
+v
++-------------------+
+| URL Validator     |
++---------+---------+
+|
+v
++-------------------+
+| Analysis Engine   |
++---------+---------+
+|
++-----+-----+-----+
+|     |     |     |
+v     v     v     v
+
+Domain Redirect SSL Blacklist
+Check  Check    Check Check
+
+```
+\      |      |      /
+ \     |      |     /
+  +----+------+----+
+           |
+           v
+  Risk Scoring Engine
+           |
+           v
+   Report Generator
+```
+
+---
+
+# 11. Technology Stack
+
+Programming Language:
+Python 3.12+
+
+CLI Framework:
+Typer or argparse
+
+HTTP Requests:
+requests
+
+DNS Analysis:
+dnspython
+
+URL Parsing:
+urllib.parse
+
+WHOIS:
+python-whois
+
+Threat Intelligence:
+Google Safe Browsing API
+PhishTank API
+OpenPhish Feed
+
+Testing:
+pytest
+
+Packaging:
+pip
+Docker
+
+---
+
+# 12. Acceptance Criteria
+
+The system will be considered complete when:
+
+1. User can provide a URL through CLI.
+2. URL validation works correctly.
+3. Suspicious domains are detected.
+4. IP-based URLs are identified.
+5. Redirect chains are analyzed.
+6. URL length evaluation is implemented.
+7. Blacklist checks function correctly.
+8. Risk score is generated.
+9. JSON output is available.
+10. Batch processing works.
+11. Test coverage exceeds 80%.
+12. Application runs on Linux, Windows, and macOS.
+
+---
+
+# 13. Future Enhancements
+
+## Version 2
+
+* Machine learning phishing classifier
+* Domain reputation scoring
+* WHOIS age analysis
+* Screenshot capture
+* HTML content analysis
+
+## Version 3
+
+* Email phishing detection
+* QR-code URL scanning
+* SIEM integration
+* Browser extension
+* REST API service
+* Real-time monitoring mode

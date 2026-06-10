@@ -1,0 +1,5 @@
+https://google.com
+paypa1-login.tk
+http://192.168.1.1/verify
+paypal.verify.login.security.evil.com
+https://normal-site.com

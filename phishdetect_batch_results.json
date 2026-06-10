@@ -1,0 +1,332 @@
+[
+  {
+    "url": "https://google.com",
+    "risk_score": 0,
+    "classification": "Safe",
+    "checks": {
+      "ip_based": {
+        "flagged": false,
+        "score": 0,
+        "ip_type": "none"
+      },
+      "blacklisted": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "sources": {
+          "google_safe_browsing": "Skipped",
+          "phishtank": "Skipped",
+          "openphish": "Skipped",
+          "urlhaus": "Skipped"
+        }
+      },
+      "redirects": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "hops": 0,
+        "chain": [],
+        "risk_level": "Low"
+      },
+      "url_length": {
+        "flagged": false,
+        "score": 0,
+        "length": 18,
+        "risk_level": "Low"
+      },
+      "suspicious_tld": {
+        "flagged": false,
+        "score": 0,
+        "flags": [],
+        "risk_label": "Clean"
+      },
+      "obfuscation_detected": {
+        "flagged": false,
+        "score": 0,
+        "techniques": []
+      },
+      "suspicious_chars": {
+        "flagged": false,
+        "score": 0,
+        "patterns": []
+      },
+      "subdomain_abuse": {
+        "flagged": false,
+        "score": 0,
+        "subdomain_count": 0,
+        "abuse_types": []
+      },
+      "ssl_valid": {
+        "flagged": false,
+        "score": 0,
+        "anomalies": [],
+        "status": "skipped"
+      }
+    }
+  },
+  {
+    "url": "https://paypa1-login.tk",
+    "risk_score": 10,
+    "classification": "Safe",
+    "checks": {
+      "ip_based": {
+        "flagged": false,
+        "score": 0,
+        "ip_type": "none"
+      },
+      "blacklisted": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "sources": {
+          "google_safe_browsing": "Skipped",
+          "phishtank": "Skipped",
+          "openphish": "Skipped",
+          "urlhaus": "Skipped"
+        }
+      },
+      "redirects": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "hops": 0,
+        "chain": [],
+        "risk_level": "Low"
+      },
+      "url_length": {
+        "flagged": false,
+        "score": 0,
+        "length": 23,
+        "risk_level": "Low"
+      },
+      "suspicious_tld": {
+        "flagged": true,
+        "score": 10,
+        "flags": [
+          "Suspicious TLD detected: .tk"
+        ],
+        "risk_label": "Low"
+      },
+      "obfuscation_detected": {
+        "flagged": false,
+        "score": 0,
+        "techniques": []
+      },
+      "suspicious_chars": {
+        "flagged": false,
+        "score": 0,
+        "patterns": []
+      },
+      "subdomain_abuse": {
+        "flagged": false,
+        "score": 0,
+        "subdomain_count": 0,
+        "abuse_types": []
+      },
+      "ssl_valid": {
+        "flagged": false,
+        "score": 0,
+        "anomalies": [],
+        "status": "skipped"
+      }
+    }
+  },
+  {
+    "url": "http://192.168.1.1/verify",
+    "risk_score": 25,
+    "classification": "Low Risk",
+    "checks": {
+      "ip_based": {
+        "flagged": true,
+        "score": 25,
+        "ip_type": "ipv4"
+      },
+      "blacklisted": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "sources": {
+          "google_safe_browsing": "Skipped",
+          "phishtank": "Skipped",
+          "openphish": "Skipped",
+          "urlhaus": "Skipped"
+        }
+      },
+      "redirects": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "hops": 0,
+        "chain": [],
+        "risk_level": "Low"
+      },
+      "url_length": {
+        "flagged": false,
+        "score": 0,
+        "length": 25,
+        "risk_level": "Low"
+      },
+      "suspicious_tld": {
+        "flagged": false,
+        "score": 0,
+        "flags": [],
+        "risk_label": "Clean"
+      },
+      "obfuscation_detected": {
+        "flagged": false,
+        "score": 0,
+        "techniques": []
+      },
+      "suspicious_chars": {
+        "flagged": false,
+        "score": 0,
+        "patterns": []
+      },
+      "subdomain_abuse": {
+        "flagged": false,
+        "score": 0,
+        "subdomain_count": 2,
+        "abuse_types": []
+      },
+      "ssl_valid": {
+        "flagged": false,
+        "score": 0,
+        "anomalies": [],
+        "status": "skipped"
+      }
+    }
+  },
+  {
+    "url": "https://paypal.verify.login.security.evil.com",
+    "risk_score": 15,
+    "classification": "Safe",
+    "checks": {
+      "ip_based": {
+        "flagged": false,
+        "score": 0,
+        "ip_type": "none"
+      },
+      "blacklisted": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "sources": {
+          "google_safe_browsing": "Skipped",
+          "phishtank": "Skipped",
+          "openphish": "Skipped",
+          "urlhaus": "Skipped"
+        }
+      },
+      "redirects": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "hops": 0,
+        "chain": [],
+        "risk_level": "Low"
+      },
+      "url_length": {
+        "flagged": false,
+        "score": 0,
+        "length": 45,
+        "risk_level": "Low"
+      },
+      "suspicious_tld": {
+        "flagged": false,
+        "score": 0,
+        "flags": [],
+        "risk_label": "Clean"
+      },
+      "obfuscation_detected": {
+        "flagged": false,
+        "score": 0,
+        "techniques": []
+      },
+      "suspicious_chars": {
+        "flagged": false,
+        "score": 0,
+        "patterns": []
+      },
+      "subdomain_abuse": {
+        "flagged": true,
+        "score": 15,
+        "subdomain_count": 4,
+        "abuse_types": [
+          "excessive_subdomain_depth",
+          "brand_keyword_in_subdomain"
+        ]
+      },
+      "ssl_valid": {
+        "flagged": false,
+        "score": 0,
+        "anomalies": [],
+        "status": "skipped"
+      }
+    }
+  },
+  {
+    "url": "https://normal-site.com",
+    "risk_score": 0,
+    "classification": "Safe",
+    "checks": {
+      "ip_based": {
+        "flagged": false,
+        "score": 0,
+        "ip_type": "none"
+      },
+      "blacklisted": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "sources": {
+          "google_safe_browsing": "Skipped",
+          "phishtank": "Skipped",
+          "openphish": "Skipped",
+          "urlhaus": "Skipped"
+        }
+      },
+      "redirects": {
+        "flagged": false,
+        "score": 0,
+        "status": "skipped",
+        "hops": 0,
+        "chain": [],
+        "risk_level": "Low"
+      },
+      "url_length": {
+        "flagged": false,
+        "score": 0,
+        "length": 23,
+        "risk_level": "Low"
+      },
+      "suspicious_tld": {
+        "flagged": false,
+        "score": 0,
+        "flags": [],
+        "risk_label": "Clean"
+      },
+      "obfuscation_detected": {
+        "flagged": false,
+        "score": 0,
+        "techniques": []
+      },
+      "suspicious_chars": {
+        "flagged": false,
+        "score": 0,
+        "patterns": []
+      },
+      "subdomain_abuse": {
+        "flagged": false,
+        "score": 0,
+        "subdomain_count": 0,
+        "abuse_types": []
+      },
+      "ssl_valid": {
+        "flagged": false,
+        "score": 0,
+        "anomalies": [],
+        "status": "skipped"
+      }
+    }
+  }
+]
